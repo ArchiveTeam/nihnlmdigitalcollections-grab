@@ -665,6 +665,10 @@ wget.callbacks.write_to_warc = function(url, http_stat)
       status_code == 404
       and item_type == "id"
       and string.match(url["url"], "^https?://collections%.nlm%.nih%.gov/displaystruct/")
+    )
+    and not (
+      status_code == 500
+      and string.match(url["url"], "^https?://collections%.nlm%.nih%.gov/thumb/.*%-pgimg%-[0-9]+$")
     ) then
     retry_url = true
     return false
