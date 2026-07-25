@@ -372,7 +372,7 @@ window.eval(]] .. cjson.encode(context["waf_script"] .. "\nAwsWafIntegration.get
     output_file:close()
     context["waf_script"] = nil
     local process = assert(io.popen("timeout 30 node " .. script_file .. " 2>/dev/null"))
-    local request = cjson.decode(process:read("*all"))
+    local request = cjson.decode(string.match(process:read("*all"), "^[^\n]+"))
     process:close()
     os.remove(script_file)
     local boundary = "----geckoformboundary"
@@ -437,7 +437,7 @@ window.eval(]] .. cjson.encode(context["waf_script"] .. "\nAwsWafIntegration.get
         end
         for _, route in ipairs(routes) do
           local representation = "https://collections.nlm.nih.gov/" .. route .. "/" .. identifier
-          if page or route == "jpg" then
+          if route == "jpg" then
             ids[string.lower(representation)] = true
           end
           check(representation)
